@@ -1,0 +1,263 @@
+﻿<Window x:Class="ProjetCS.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ProjetCS"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800"
+        d:DataContext="{d:DesignInstance local:DataController, IsDesignTimeCreatable=True}">
+    <Grid>
+        <TabControl>
+            <TabItem x:Name="tab" Header="Vins">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" x:Name="manipulationRowVins"></RowDefinition>
+                        <RowDefinition Height="*" x:Name="listRowVins"></RowDefinition>
+                        <RowDefinition Height="25"></RowDefinition>
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1*" x:Name="imageColumnVins"></ColumnDefinition>
+                            <ColumnDefinition Width="2*" x:Name="fieldsColumnVins"></ColumnDefinition>
+                        </Grid.ColumnDefinitions>
+
+                        <Grid Grid.Column="0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="25"/>
+                            </Grid.RowDefinitions>
+                            
+                            <Image Grid.Row="0" Source="{Binding CurrentVin.ImageName}" Stretch="Uniform"/>
+                            <Button Grid.Row="1" Content="Choisir image"/>
+
+                        </Grid>
+
+                        <Grid Grid.Column="1">
+                            <Grid.RowDefinitions>
+                                <RowDefinition></RowDefinition>
+                                <RowDefinition></RowDefinition>
+                                <RowDefinition></RowDefinition>
+                                <RowDefinition></RowDefinition>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"></ColumnDefinition>
+                                <ColumnDefinition Width="2*"></ColumnDefinition>
+                                <ColumnDefinition Width="*"></ColumnDefinition>
+                                <ColumnDefinition Width="2*"></ColumnDefinition>
+                            </Grid.ColumnDefinitions>
+
+                            <Label Grid.Row="0" Grid.Column="0" Content="Nom:" VerticalAlignment="Center" HorizontalAlignment="Right"></Label>
+                            <Label Grid.Row="1" Grid.Column="0" Content="Prix:" VerticalAlignment="Center" HorizontalAlignment="Right"></Label>
+                            <Label Grid.Row="2" Grid.Column="0" Content="Stock:" VerticalAlignment="Center" HorizontalAlignment="Right"></Label>
+
+                            <Label Grid.Row="0" Grid.Column="2" Content="Cepage:" VerticalAlignment="Center" HorizontalAlignment="Right"></Label>
+                            <Label Grid.Row="1" Grid.Column="2" Content="Domaine:" VerticalAlignment="Center" HorizontalAlignment="Right"></Label>
+                            <Label Grid.Row="2" Grid.Column="2" Content="Millezime:" VerticalAlignment="Center" HorizontalAlignment="Right"></Label>
+                            <Label Grid.Row="3" Grid.Column="2" Content="Couleur:" VerticalAlignment="Center" HorizontalAlignment="Right"></Label>
+
+                            <TextBox Grid.Row="0" Grid.Column="1" Height="30" VerticalContentAlignment="Center" Text="{Binding CurrentVin.Nom}"></TextBox>
+                            <TextBox Grid.Row="1" Grid.Column="1" Height="30" VerticalContentAlignment="Center" Text="{Binding CurrentVin.Prix}"></TextBox>
+                            <TextBox Grid.Row="2" Grid.Column="1" Height="30" VerticalContentAlignment="Center" Text="{Binding CurrentVin.Stock}"></TextBox>
+
+                            <TextBox Grid.Row="0" Grid.Column="3" Height="30" VerticalContentAlignment="Center" Text="{Binding CurrentVin.Cepage}"></TextBox>
+                            <TextBox Grid.Row="1" Grid.Column="3" Height="30" VerticalContentAlignment="Center" Text="{Binding CurrentVin.Domaine}"></TextBox>
+                            <TextBox Grid.Row="2" Grid.Column="3" Height="30" VerticalContentAlignment="Center" Text="{Binding CurrentVin.Millesime}"></TextBox>
+                            <TextBox Grid.Row="3" Grid.Column="3" Height="30" VerticalContentAlignment="Center" Text="{Binding CurrentVin.StrCouleur}"></TextBox>
+                        </Grid>
+                    </Grid>
+
+                    <DataGrid Grid.Row="1" ItemsSource="{Binding ListVin}" SelectedItem="{Binding CurrentVin}" AutoGenerateColumns="False" IsReadOnly="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Cuvee" Binding="{Binding Nom}"/>
+                            <DataGridTextColumn Header="Domaine" Binding="{Binding Domaine}"/>
+                            <DataGridTextColumn Header="Millesime" Binding="{Binding Millesime}"/>
+                            <DataGridTextColumn Header="Cepage" Binding="{Binding Cepage}"/>
+                            <DataGridTextColumn Header="Couleur" Binding="{Binding Couleur}"/>
+                            <DataGridTextColumn Header="Prix" Binding="{Binding Prix}"/>
+                            <DataGridTextColumn Header="Stock" Binding="{Binding Stock}"/>
+                            <DataGridTextColumn Header="ImageName" Binding="{Binding ImageName}"/>
+                            <DataGridTemplateColumn Header="Image" Width="70" IsReadOnly="True">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Image Source="{Binding ImageName}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <Button Grid.Row="2" Content="Ajouter vin"/>
+                </Grid>
+            </TabItem>
+            
+            <TabItem x:Name="tabPlats" Header="Plats" Height="20" VerticalAlignment="Top">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" x:Name="manipulationRowPlats"></RowDefinition>
+                        <RowDefinition Height="*" x:Name="listsRowPlats"></RowDefinition>
+                        <RowDefinition Height="25"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1*" x:Name="imageColumnPlats"></ColumnDefinition>
+                            <ColumnDefinition Width="2*" x:Name="fieldsColumnPlats"></ColumnDefinition>
+                        </Grid.ColumnDefinitions>
+
+                        <Grid Grid.Column="0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="25"/>
+                            </Grid.RowDefinitions>
+
+                            <Image Grid.Row="0" Source="{Binding CurrentPlat.ImageName}" Stretch="Uniform"/>
+                            <Button Grid.Row="1" Content="Choisir image"/>
+                        </Grid>
+
+                        <Grid Grid.Column="1">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition></ColumnDefinition>
+                                <ColumnDefinition></ColumnDefinition>
+                            </Grid.ColumnDefinitions>
+
+                            <Grid Grid.Column="0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"></ColumnDefinition>
+                                    <ColumnDefinition Width="2*"></ColumnDefinition>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition></RowDefinition>
+                                    <RowDefinition></RowDefinition>
+                                    <RowDefinition></RowDefinition>
+                                </Grid.RowDefinitions>
+
+                                <Label Grid.Row="0" Grid.Column="0" Content="Nom:" VerticalAlignment="Center" HorizontalAlignment="Right"></Label>
+                                <Label Grid.Row="1" Grid.Column="0" Content="Prix:" VerticalAlignment="Center" HorizontalAlignment="Right"></Label>
+                                <Label Grid.Row="2" Grid.Column="0" Content="Stock:" VerticalAlignment="Center" HorizontalAlignment="Right"></Label>
+
+                                <TextBox Grid.Row="0" Grid.Column="1" Height="30" Text="{Binding CurrentPlat.Nom}"></TextBox>
+                                <TextBox Grid.Row="1" Grid.Column="1" Height="30" Text="{Binding CurrentPlat.Prix}"></TextBox>
+                                <TextBox Grid.Row="2" Grid.Column="1" Height="30" IsReadOnly="True" Text="{Binding CurrentPlat.Stock}"></TextBox>
+                            </Grid>
+
+                            <Grid Grid.Column="1">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*"></RowDefinition>
+                                    <RowDefinition Height="7*"></RowDefinition>
+                                </Grid.RowDefinitions>
+
+                                <Label Grid.Row="0" Content="Ingredients:"></Label>
+
+                                <DataGrid Grid.Row="1" AutoGenerateColumns="False" ItemsSource="{Binding SelectedIng}" IsSynchronizedWithCurrentItem="False">
+                                    <DataGrid.Columns>
+                                        <DataGridCheckBoxColumn Header="in recipee" Binding="{Binding InRecipee}" IsReadOnly="False"/>
+                                        <DataGridTextColumn Header="ingredient" Binding="{Binding Ing.Nom}" IsReadOnly="True"/>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </Grid>
+                        </Grid>
+                    </Grid>
+
+                    <DataGrid Grid.Row="1" AutoGenerateColumns="False" ItemsSource="{Binding ListPlat}" SelectedItem="{Binding CurrentPlat}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Nom" Binding="{Binding Nom}"/>
+                            <DataGridTextColumn Header="Prix" Binding="{Binding Prix}"/>
+                            <DataGridTextColumn Header="Stock" Binding="{Binding Stock}"/>
+                            <DataGridTextColumn Header="Ingredient principal" Binding="{Binding MainIng.Nom}"/>
+                            <DataGridTemplateColumn Width="70" Header="Image">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Image Source="{Binding ImageName}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <Button Grid.Row="2" Content="Ajouter plat"/>
+                </Grid>
+            </TabItem>
+
+            <TabItem x:Name="tabIngredients" Header="Ingredients">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" x:Name="manipulationRowIng"></RowDefinition>
+                        <RowDefinition Height="*" x:Name="listsRowIng"></RowDefinition>
+                        <RowDefinition Height="25"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1*" x:Name="imageColumnIng"></ColumnDefinition>
+                            <ColumnDefinition Width="2*" x:Name="fieldsColumnIng"></ColumnDefinition>
+                        </Grid.ColumnDefinitions>
+
+                        <Grid Grid.Column="0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="25"/>
+                            </Grid.RowDefinitions>
+
+                            <Image Grid.Row="0" Source="{Binding CurrentIngredient.ImageName}" Stretch="Uniform"/>
+                            <Button Grid.Row="1" Content="Choisir image"/>
+
+                        </Grid>
+                        
+                        <Grid Grid.Column="1">
+                            <Grid.RowDefinitions>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="2*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="2*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Label Grid.Row="0" Grid.Column="0" HorizontalAlignment="Right" VerticalAlignment="Center" Content="Label:"/>
+                            <Label Grid.Row="1" Grid.Column="0" HorizontalAlignment="Right" VerticalAlignment="Center" Content="Type:"/>
+                            <Label Grid.Row="2" Grid.Column="0" HorizontalAlignment="Right" VerticalAlignment="Center" Content="Prix:"/>
+
+                            <TextBox Grid.Row="0" Grid.Column="1" Height="30" Text="{Binding CurrentIngredient.Nom}"/>
+                            <TextBox Grid.Row="1" Grid.Column="1" Height="30" Text="{Binding CurrentIngredient.Type}"/>
+                            <TextBox Grid.Row="2" Grid.Column="1" Height="30" Text="{Binding CurrentIngredient.Prix}"/>
+
+                            <Label Grid.Row="0" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" Content="Stock:"/>
+                            <Label Grid.Row="1" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" Content="Date d'expiration"/>
+                            
+                            <TextBox Grid.Row="0" Grid.Column="3" Height="30" Text="{Binding CurrentIngredient.Stock}"/>
+                            <DatePicker Grid.Row="1" Grid.Column="3" Height="30" SelectedDate="{Binding CurrentIngredient.ExpDate}"/>
+
+                        </Grid>
+                    </Grid>
+
+                    <DataGrid Grid.Row="1" AutoGenerateColumns="False" ItemsSource="{Binding ListIngredient}" SelectedItem="{Binding CurrentIngredient}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Nom" Binding="{Binding Nom}"/>
+                            <DataGridTextColumn Header="Type" Binding="{Binding Type}"/>
+                            <DataGridTextColumn Header="Date d'expiration" Binding="{Binding ExpDate, StringFormat=dd/MM/yyyy}"/>
+                            <DataGridTextColumn Header="Prix" Binding="{Binding Prix}"/>
+                            <DataGridTextColumn Header="Stock" Binding="{Binding Stock}"/>
+                            <DataGridTemplateColumn Header="Image" Width="70">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Image Source="{Binding ImageName}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <Button Grid.Row="2" Content="Ajouter ingredient"/>
+                </Grid>
+            </TabItem>
+            
+        </TabControl>
+        
+    </Grid>
+        
+</Window>

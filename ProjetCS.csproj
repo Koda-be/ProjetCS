@@ -1,0 +1,29 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="images\Defaut.png" />
+    <None Remove="images\ingredients\Defaut.png" />
+    <None Remove="images\plats\Defaut.png" />
+    <None Remove="images\vins\Defaut.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DataLibrary\DataLibrary.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="images\defaut.png" />
+    <Resource Include="images\ingredients\Defaut.png" />
+    <Resource Include="images\plats\defaut.png" />
+    <Resource Include="images\vins\defaut.png" />
+  </ItemGroup>
+
+</Project>
